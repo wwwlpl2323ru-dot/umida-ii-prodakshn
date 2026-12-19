@@ -48,3 +48,7 @@ h2{padding:34px 20px 14px;font-size:27px}
 .help{padding:26px 20px 0;font-size:15px;color:var(--muted)}
 .help a{display:inline-block;padding:4px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.note{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 20px}
+.note h1{font-size:38px}
+.note p{margin-bottom:14px;color:#e2d3c4}
+.note .btn{text-decoration:none}.note .btn:not(.ghost){color:#1a0b0d}

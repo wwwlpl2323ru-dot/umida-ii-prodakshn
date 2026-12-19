@@ -1,6 +1,8 @@
 (function () {
   "use strict";
-  var K = window.KURS, L = K.lessons, app = document.getElementById("app");
+  var API = "https://umida-kurs-bot.vercel.app/api/lessons"; // сервер: umida_site/kurs-bot
+  var BOT = "https://t.me/umidakursAI_bot?startapp", HELP = "https://t.me/umidaaiart";
+  var K, L, ready, app = document.getElementById("app");
   var tg = window.Telegram && window.Telegram.WebApp;
   if (tg && (!tg.platform || tg.platform === "unknown")) tg = null; // открыто в обычном браузере
   var cloud = tg && tg.isVersionAtLeast("6.9") ? tg.CloudStorage : null;
@@ -38,7 +40,6 @@
   }
 
   var has = function (a, x) { return a.indexOf(x) >= 0; };
-  var ready = L.filter(function (l) { return l.items.length; });
   var nextLesson = function () { return ready.filter(function (l) { return !has(state.done, l.n); })[0]; };
   var ic = {
     go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -98,10 +99,49 @@
     app.focus({ preventScroll: true });
   }
 
+  /* Доступ: уроки приходят с сервера только участнику закрытой группы.
+     Копия последнего ответа нужна на случай, когда сервер недоступен */
+  var CACHE = "kurs";
+  function note(title, text, btn) {
+    app.innerHTML = '<section class="note"><h1>' + title + "</h1><p>" + text + "</p>" + (btn || "") + "</section>";
+  }
+  function open(data) {
+    K = data; L = K.lessons;
+    ready = L.filter(function (l) { return l.items.length; });
+    load();
+    render();
+  }
+  function cached() { try { return JSON.parse(localStorage.getItem(CACHE)); } catch (e) { return null; } }
+  function enter() {
+    if (!tg || !tg.initData) return note("Уроки открываются в Telegram", "Зайдите через бота курса с аккаунта, которому выдан доступ в закрытую группу",
+      '<a class="btn" href="' + BOT + '">Открыть в Telegram</a>');
+    note("ИИ-сериалы", "Проверяем доступ…");
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+    // строка без своих заголовков, чтобы браузер не делал лишний предварительный запрос
+    fetch(API, { method: "POST", body: tg.initData, signal: stop.signal }).then(function (r) {
+      if (r.status === 403) {
+        try { localStorage.removeItem(CACHE); } catch (e) {}
+        return note("Уроки открыты ученикам курса", "Этого аккаунта нет в закрытой группе. Если вы оплатили курс, вступите в группу по ссылке, которую вам прислали, и проверьте ещё раз",
+          '<button class="btn" data-retry>Проверить ещё раз</button><a class="btn ghost" href="' + HELP + '" target="_blank" rel="noopener" data-tg>Написать Умиде</a>');
+      }
+      if (r.status === 401) return note("Откройте уроки заново", "Закройте это окно и снова откройте уроки через бота");
+      if (!r.ok) throw new Error(r.status);
+      return r.json().then(function (data) {
+        try { localStorage.setItem(CACHE, JSON.stringify(data)); } catch (e) {}
+        open(data);
+      });
+    }).catch(function () {
+      var c = cached();
+      if (c && c.lessons) return open(c);
+      note("Нет связи с курсом", "Проверьте интернет и попробуйте ещё раз. Прогресс сохранён", '<button class="btn" data-retry>Попробовать ещё раз</button>');
+    }).then(function () { clearTimeout(timer); });
+  }
+
   app.addEventListener("click", function (e) {
-    var el = e.target.closest("[data-go],[data-done],[data-item],[data-tg]");
+    var el = e.target.closest("[data-go],[data-done],[data-item],[data-tg],[data-retry]");
     if (!el) return;
     var ds = el.dataset;
+    if ("retry" in ds) return enter();
     if (ds.go) return go(+ds.go);
     if (ds.done) {
       var n = +ds.done;
@@ -124,6 +164,5 @@
       tg.BackButton.onClick(function () { go(0); });
     }
   }
-  load();
-  render();
+  enter();
 })();
