@@ -61,7 +61,7 @@ summary span{flex:none;width:68px;font:500 14px/1 var(--body);color:var(--muted)
 .chat{width:100%;max-width:390px;justify-self:center;border-radius:8px}
 .budget{padding-top:0}dl{margin:0}dl div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}dt{font-weight:600}dt small{display:block;color:var(--muted);font-weight:400;font-size:15px}dd{margin:0;font:500 clamp(28px,3vw,40px)/1 var(--display);font-variant-numeric:lining-nums;white-space:nowrap}.sum{border:0}.sum dd{color:var(--gold)}
 .team{background:linear-gradient(180deg,var(--ink),var(--wine))}.author{background:var(--wine);padding-top:0}
-.author .split{grid-template-columns:.75fr 1fr}.author img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.author .split{grid-template-columns:.75fr 1fr}.author img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
 
 .grid{display:grid;grid-template-columns:1fr 1.35fr;gap:22px;margin-top:60px}
 .tier{display:flex;flex-direction:column;padding:clamp(26px,3.2vw,46px);border:1px solid var(--line);border-radius:3px}
