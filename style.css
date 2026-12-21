@@ -99,3 +99,4 @@ footer{padding:30px 0 44px;font-size:15px;color:var(--muted)}footer .wrap{displa
 .news{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:46px;align-items:start}.news h3{font:500 clamp(26px,2.4vw,32px)/1.1 var(--display);color:var(--gold);margin:0 0 10px}.news p{margin:0}
 .steps dd{text-align:right}.steps dd small{display:block;font:400 14px var(--body);color:var(--muted);margin-top:4px}
 [hidden]{display:none!important}.mods li::before{display:none}
+@media(max-width:760px){.hero h1{font-size:clamp(34px,9.6vw,44px)}.hero .copy>p:not(.promo){font-size:17px}.hero::after{background:linear-gradient(0deg,var(--ink) 16%,rgba(18,8,10,.55) 34%,transparent 52%)}.promo{margin-top:12px;padding:6px 12px}}
