@@ -13,6 +13,11 @@
     eps.forEach(function(o){if(o!==d)o.open=false});
     pics.forEach(function(p,k){p.classList.toggle('on',k===i)});
   })});
+  // новогодняя цена до 31 декабря 2026 включительно
+  if(Date.now()>=Date.parse('2027-01-01T00:00:00+03:00')){
+    $('.promo-only').forEach(function(el){el.hidden=true});
+    $('.after-promo').forEach(function(el){el.hidden=false});
+  }
   // шапка и кнопка на телефоне
   var top=document.querySelector('.top'),dock=document.querySelector('.dock'),tar=document.getElementById('tarify'),wait=false;
   function upd(){wait=false;top.classList.toggle('solid',scrollY>40);var r=tar.getBoundingClientRect();

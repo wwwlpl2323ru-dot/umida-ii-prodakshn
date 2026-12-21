@@ -92,3 +92,10 @@ footer{padding:30px 0 44px;font-size:15px;color:var(--muted)}footer .wrap{displa
  .dock{display:flex;position:fixed;z-index:30;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateY(160%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s}.dock.show{transform:none;visibility:visible}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.doors{display:none}}
+.promo{display:inline-block;margin-top:14px;padding:8px 14px;border:1px solid var(--gold);color:var(--gold);font-weight:600;border-radius:3px}
+.price s{font-size:.45em;color:var(--muted);margin-right:.25em}
+.club{background:var(--ink)}.mods{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.mods li{padding:18px 20px;border:1px solid var(--line);border-radius:3px;font-weight:600}.mods .new{border-color:var(--gold);background:var(--velvet)}.mods .new b{display:block;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.news{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:46px;align-items:start}.news h3{font:500 clamp(26px,2.4vw,32px)/1.1 var(--display);color:var(--gold);margin:0 0 10px}.news p{margin:0}
+.steps dd{text-align:right}.steps dd small{display:block;font:400 14px var(--body);color:var(--muted);margin-top:4px}
+[hidden]{display:none!important}.mods li::before{display:none}
